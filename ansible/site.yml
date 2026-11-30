@@ -1,0 +1,17 @@
+---
+# Lab 07: four empty Debian 13 servers -> Notes API behind nginx.
+# Run from ansible/:  ansible-playbook site.yml
+
+- name: Base packages for all servers
+  hosts: all
+  become: true
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name:
+          - curl
+          - ca-certificates
+          - acl # needed for become_user to an unprivileged user (postgres)
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
