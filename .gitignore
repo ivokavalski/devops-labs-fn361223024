@@ -24,3 +24,12 @@ venv/
 
 # MkDocs build output
 site/
+
+# Terraform (state may contain secrets; .terraform.lock.hcl is committed)
+.terraform/
+*.tfstate*
+
+# Lab 09 local artifacts
+cloud/lambda/fn.zip
+out.json
+hi.txt
